@@ -9,6 +9,24 @@ const nextConfig: NextConfig = {
     unoptimized: isStaticExport,
   },
   poweredByHeader: false,
+  ...(!isStaticExport
+    ? {
+        async rewrites() {
+          return {
+            beforeFiles: [
+              {
+                source: "/athar_demo",
+                destination: "/athar_demo/index.html",
+              },
+              {
+                source: "/athar_demo/",
+                destination: "/athar_demo/index.html",
+              },
+            ],
+          };
+        },
+      }
+    : {}),
 };
 
 export default nextConfig;
