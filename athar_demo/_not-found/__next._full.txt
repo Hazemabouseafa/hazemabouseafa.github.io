@@ -1,0 +1,115 @@
+1:"$Sreact.fragment"
+e:"/athar_demo/_next/static/chunks/3qfy96eoyh-ek.js"
+f:I[68027,["$e"],"default",1]
+:HL["/athar_demo/_next/static/chunks/31pfvk6d9b6ma.css","style"]
+2:Td94,
+@font-face {
+  font-family: "Amiri";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/athar_demo/fonts/amiri-arabic-400-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Amiri";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/athar_demo/fonts/amiri-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Amiri";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/athar_demo/fonts/amiri-arabic-700-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Amiri";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/athar_demo/fonts/amiri-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/athar_demo/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/athar_demo/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/athar_demo/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/athar_demo/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/athar_demo/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/athar_demo/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215;
+}
+a:X
+b:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lc","p":false,"v":null}}]]
+8:[["children",{"s":"/_not-found","h":512,"d":{"r":"$L9","p":false,"v":"$a"},"c":"$Qb"}]]
+0:{"P":null,"c":["","_not-found"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/athar_demo/_next/static/chunks/31pfvk6d9b6ma.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/athar_demo/_next/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"ar","dir":"rtl","className":"h-full antialiased","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}],"$L7"]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":"$Ld","p":false,"v":null}},"m":"$undefined","G":["$f",["$L10"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"MhN0wS4xVfBpG65IaxJab"}
+11:I[39756,["$e"],"default"]
+12:I[37457,["$e"],"default"]
+13:I[97367,["$e"],"OutletBoundary"]
+14:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$e"],"$16"]
+19:"MetadataBoundary"
+1a:I[97367,["$e"],"$19"]
+:HL["/athar_demo/fonts/amiri-arabic-400-normal.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+:HL["/athar_demo/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+:HL["/athar_demo/media/cinematic/athar-start.webp","image",{"type":"image/webp","fetchPriority":"high","media":"(min-width: 768px)"}]
+:HL["/athar_demo/media/cinematic/athar-start-mobile.webp","image",{"type":"image/webp","fetchPriority":"high","media":"(max-width: 767px)"}]
+3:["$","link",null,{"rel":"preload","href":"/athar_demo/fonts/amiri-arabic-400-normal.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}]
+4:["$","link",null,{"rel":"preload","href":"/athar_demo/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}]
+5:["$","link",null,{"rel":"preload","href":"/athar_demo/media/cinematic/athar-start.webp","as":"image","type":"image/webp","fetchPriority":"high","media":"(min-width: 768px)"}]
+6:["$","link",null,{"rel":"preload","href":"/athar_demo/media/cinematic/athar-start-mobile.webp","as":"image","type":"image/webp","fetchPriority":"high","media":"(max-width: 767px)"}]
+7:["$","body",null,{"className":"min-h-full bg-ivory text-ink selection:bg-gold selection:text-carbon","children":[["$","a",null,{"href":"#main-content","className":"visually-hidden focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[120] focus:bg-carbon focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-ivory focus:ring-2 focus:ring-gold","children":"الانتقال مباشرة إلى المحتوى الرئيسي"}],["$","$L11",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L12",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+9:["$","$1","c",{"children":[null,["$","$L11",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L12",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+c:["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$7:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$7:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$7:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$7:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],null,["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}]
+d:["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L17",null,{"children":"$L18"}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":"$L1b"}]}],null]}],null]}]
+10:["$","link","0",{"rel":"stylesheet","href":"/athar_demo/_next/static/chunks/31pfvk6d9b6ma.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+a:C
+18:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0C0B09"}]]
+1c:I[27201,["$e"],"IconMark"]
+15:null
+1b:[["$","title","0",{"children":"أَثَر | ATHAR — دار العطور العربية الفاخرة"}],["$","meta","1",{"name":"description","content":"بعض الحضور لا يُنسى. عطور عربية معاصرة تمزج العود المعتق والعنبر والزعفران بتصميم فني رفيع وتجربة تسوق منتقاة."}],["$","meta","2",{"name":"keywords","content":"أثر,ATHAR,عطور عربية فاخرة,عطور عود,عطور عنبر,دار عطور,Arabian Luxury Perfume"}],["$","meta","3",{"property":"og:title","content":"أَثَر | ATHAR — بعض الحضور لا يُنسى."}],["$","meta","4",{"property":"og:description","content":"اكتشف مجموعة عطور أَثَر المختارة بعناية، حيث تلتقي فخامة المكونات الشرقية بروعة التفاصيل المعاصرة."}],["$","meta","5",{"property":"og:site_name","content":"أَثَر | ATHAR"}],["$","meta","6",{"property":"og:locale","content":"ar_EG"}],["$","meta","7",{"property":"og:image","content":"https://hazem.my/athar_demo/media/cinematic/athar-start.webp"}],["$","meta","8",{"property":"og:image:width","content":"1920"}],["$","meta","9",{"property":"og:image:height","content":"1080"}],["$","meta","10",{"property":"og:image:alt","content":"زجاجة عطر أَثَر الأصلية على صخر بركاني في الصحراء العربية"}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"أَثَر | ATHAR — The Art of Scent"}],["$","meta","14",{"name":"twitter:description","content":"بعض الحضور لا يُنسى. عطرٌ يرحل معك، وأثرٌ يبقى بعدك."}],["$","meta","15",{"name":"twitter:image","content":"https://hazem.my/athar_demo/media/cinematic/athar-start.webp"}],["$","link","16",{"rel":"icon","href":"/athar_demo/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L1c","17",{}]]

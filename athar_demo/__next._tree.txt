@@ -1,0 +1,7 @@
+:HL["/athar_demo/_next/static/chunks/31pfvk6d9b6ma.css","style"]
+:HL["/athar_demo/fonts/amiri-arabic-400-normal.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+:HL["/athar_demo/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+:HL["/athar_demo/media/cinematic/athar-start.webp","image",{"type":"image/webp","fetchPriority":"high","media":"(min-width: 768px)"}]
+:HL["/athar_demo/media/cinematic/athar-start-mobile.webp","image",{"type":"image/webp","fetchPriority":"high","media":"(max-width: 767px)"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"MhN0wS4xVfBpG65IaxJab","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
