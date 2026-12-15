@@ -1,3 +1,4 @@
+import {createTracker} from './itrack.mjs'
 import {OAuth2Client} from 'google-auth-library'
 import {perform,migrate,view,carInfo,gpsLink} from './booking.mjs'
 import path from 'node:path'
@@ -68,7 +69,7 @@ function api(d,p,s,road){
   check(vehicle&&p.pass.length>=12);vehicle.key=hash(p.pass);break
  case 'car':
   check(admin&&clean(p.name)&&!d.users.some(v=>v.name===clean(p.name))&&count(p.cap,100)&&p.pass.length>=12)
-  d.users.push({name:clean(p.name),cap:+p.cap,key:hash(p.pass)});carInfo(d.users.at(-1),p);break
+  d.users.push({name:clean(p.name),cap:+p.cap,key:hash(p.pass)});carInfo(d.users.at(-1),p,d.users);break
  case 'trip':{
   const v=d.users.find(v=>v.name===p.car&&v.cap)
   const stops=p.stops.split(',').map(clean)
@@ -98,6 +99,7 @@ function api(d,p,s,road){
  }
  return view(d,s)
 }
+const positions=createTracker()
 const clients=new Set()
 return async function handler(req,res){
  const url=new URL(req.url,'http://localhost')
@@ -170,6 +172,7 @@ return async function handler(req,res){
    return redirect('/highspeed?auth=ok')
   }catch{return redirect('/highspeed?auth=failed')}
  }
+ if(p.action==='positions')return send(await positions(()=>db,s))
  let road
  if(p.action==='trip'){
   api(structuredClone(db),p,s)
