@@ -1,4 +1,5 @@
 import {createTracker} from './itrack.mjs'
+import {setup,profile,preferences,inbox,events,queue,notifier} from './notify.mjs'
 import {OAuth2Client} from 'google-auth-library'
 import {perform,migrate,view,carInfo,gpsLink} from './booking.mjs'
 import path from 'node:path'
@@ -36,6 +37,7 @@ if(production&&!db.users.some(v=>v.name==='admin')){
  save(db)
 }
 migrate(db)
+setup(db);save(db)
 const check=(x,msg='راجع البيانات')=>{if(!x)throw Error(msg)}
 const clean=x=>typeof x==='string'&&/^[\p{L}\p{M}0-9٠-٩ ._-]{1,60}$/u.test(x.trim())?x.trim():''
 const count=(x,max)=>Number.isInteger(+x)&&+x>0&&+x<=max
@@ -101,6 +103,7 @@ function api(d,p,s,road){
 }
 const positions=createTracker()
 const clients=new Set()
+const deliver=notifier(()=>db,d=>{save(d);db=d},positions,()=>{for(const c of clients)c.write("data: update\n\n")})
 return async function handler(req,res){
  const url=new URL(req.url,'http://localhost')
  const route='/'+req.query.hs+(req.query.key?'/'+req.query.key:'')
@@ -112,7 +115,7 @@ return async function handler(req,res){
  const host=req.headers.host?.toLowerCase()
  const siteMatches=!!host
  const forwarded=req.headers['x-forwarded-proto']?.split(',')[0].trim()
- const protocol=req.headers.origin?.split(':')[0]||forwarded||(production?'https':'http')
+ const protocol=req.headers.origin?.split(':')[0]||forwarded||(host?.startsWith('localhost:')?'http':'https')
  const secure=protocol==='https'
  const expectedOrigin=(secure?'https://':'http://')+host
  
@@ -154,7 +157,7 @@ return async function handler(req,res){
  }
  if(google){
   const redirect=path=>{res.writeHead(302,{Location:path,'Referrer-Policy':'no-referrer'});res.end()}
-  if(!s.safe||!db.google)return redirect('/highspeed?auth=setup')
+  if(!s.safe||!db.google)return redirect('/highspeed/open?auth=setup')
   const {clientId,secret}=db.google
   const client=new OAuth2Client(clientId,secret,expectedOrigin+'/highspeed/auth/google/callback')
   if(req.url==='/auth/google'){
@@ -169,8 +172,8 @@ return async function handler(req,res){
    const g=ticket.getPayload()
    check(g.email_verified&&g.sub)
    s.user=null;s.rider={id:g.sub,name:clean(g.name)||'راكب',email:g.email}
-   return redirect('/highspeed?auth=ok')
-  }catch{return redirect('/highspeed?auth=failed')}
+   return redirect('/highspeed/open?auth=ok')
+  }catch{return redirect('/highspeed/open?auth=failed')}
  }
  if(p.action==='positions')return send(await positions(()=>db,s))
  let road
@@ -179,9 +182,15 @@ return async function handler(req,res){
   road=await directions(p.points)
  }
  const d=p.action==='view'?db:structuredClone(db)
- const data=api(d,p,s,road)
+ if(s.rider&&['book','private','editBooking'].includes(p.action))check(profile(d,s),'أكمل رقم الموبايل أولا')
+ if(['logout','login'].includes(p.action)&&(s.rider||s.user))preferences(d,s,{...p,action:'logout'})
+ const data=['profile','subscribe','unsubscribe'].includes(p.action)?(preferences(d,s,p),view(d,s)):api(d,p,s,road)
+ const list=d===db?[]:events(db,d,p,s)
+ queue(d,list)
+ if(data.rider)data.rider={...data.rider,phone:profile(d,s)}
+ Object.assign(data,inbox(d,s))
  if(d!==db){
-  save(d);db=d
+  save(d);db=d;deliver(list)
   if(production&&s.user==='admin'&&p.action==='password')fs.rmSync(initialPasswordFile,{force:true})
   for(const client of clients)client.write("data: update\n\n")
  }

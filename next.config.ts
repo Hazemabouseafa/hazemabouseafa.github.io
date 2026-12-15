@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
         async rewrites() {
           return {
             beforeFiles: [
+              { source: "/highspeed/open", destination: "/highspeed/index.html" },
               { source: "/highspeed", destination: "/highspeed/index.html" },
               { source: "/highspeed/api", destination: "/api/highspeed?hs=api" },
               { source: "/highspeed/events", destination: "/api/highspeed?hs=events" },

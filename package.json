@@ -23,7 +23,8 @@
     "next": "^15.3.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "three": "^0.175.0"
+    "three": "^0.175.0",
+    "web-push": "^4.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
