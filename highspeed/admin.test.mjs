@@ -17,8 +17,8 @@ test('custom staff login and one-time password rotation across restarts',async t
  t.after(()=>server.close())
  const origin='http://127.0.0.1:'+server.address().port
  let cookie=''
- async function call(pass,name='manager',action='login'){
-  const response=await fetch(origin+'/api',{method:'POST',headers:{origin,cookie,'Content-Type':'application/json'},body:JSON.stringify({action,name,pass})})
+ async function call(pass,name='manager',action='login',current,confirm=pass){
+  const response=await fetch(origin+'/api',{method:'POST',headers:{origin,cookie,'Content-Type':'application/json'},body:JSON.stringify({action,name,pass,current,confirm})})
   cookie=response.headers.get('set-cookie')?.split(';')[0]||cookie
   return response.json()
  }
@@ -29,7 +29,9 @@ test('custom staff login and one-time password rotation across restarts',async t
  handle=createHandler()
  assert.ok((await call(first)).error)
  assert.equal((await call(second)).user,'admin')
- assert.equal((await call(manual,'manager','password')).user,'admin')
+ assert.ok((await call(manual,'manager','password',first)).error)
+ assert.ok((await call(manual,'manager','password',second,first)).error)
+ assert.equal((await call(manual,'manager','password',second)).adminLogin,'manager')
  handle=createHandler()
  assert.ok((await call(second)).error)
  assert.equal((await call(manual)).user,'admin')

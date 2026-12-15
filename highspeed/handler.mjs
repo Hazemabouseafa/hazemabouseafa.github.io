@@ -84,15 +84,23 @@ function api(d,p,s,road,temporaryHost=false){
   if(temporaryHost&&Date.now()<temporaryExpiry&&manager&&!manager.temporaryDisabled&&
     p.name==='hazem-temp'&&typeof p.pass==='string'&&
     timingSafeEqual(Buffer.from(hash(p.pass,temporaryKey.split(':')[0])),Buffer.from(temporaryKey))){
-   s.rider=null;s.user='admin';s.until=Math.min(s.until,temporaryExpiry);break
+   s.temporary=true;s.rider=null;s.user='admin';s.until=Math.min(s.until,temporaryExpiry);break
   }
   const v=d.users.find(v=>v.name==='admin'?p.name===adminLogin:v.name===p.name)
   check(v&&typeof p.pass==='string'&&timingSafeEqual(Buffer.from(hash(p.pass,v.key.split(':')[0])),Buffer.from(v.key)),'بيانات الدخول غير صحيحة')
-  s.rider=null;s.user=v.name;break
+  s.temporary=false;s.rider=null;s.user=v.name;break
  }
  case 'logout':s.user=null;s.rider=null;break
  case 'password':
-  check(vehicle&&p.pass.length>=12);vehicle.key=hash(p.pass);if(admin)vehicle.temporaryDisabled=true;break
+  check(vehicle&&typeof p.pass==='string'&&p.pass.length>=12,'كلمة المرور الجديدة قصيرة')
+  if(admin){
+   const key=s.temporary&&!vehicle.temporaryDisabled&&Date.now()<temporaryExpiry?temporaryKey:vehicle.key
+   check(typeof p.current==='string'&&timingSafeEqual(Buffer.from(hash(p.current,key.split(':')[0])),Buffer.from(key)),'كلمة المرور الحالية غير صحيحة')
+   check(p.pass===p.confirm,'تأكيد كلمة المرور غير مطابق')
+   check(p.pass!==p.current,'اختر كلمة مرور جديدة')
+   vehicle.temporaryDisabled=true
+  }
+  vehicle.key=hash(p.pass);break
  case 'car':
   check(admin&&clean(p.name)&&clean(p.name)!==adminLogin&&!d.users.some(v=>v.name===clean(p.name))&&count(p.cap,100)&&p.pass.length>=12)
   d.users.push({name:clean(p.name),cap:+p.cap,key:hash(p.pass)});carInfo(d.users.at(-1),p,d.users);break
@@ -212,9 +220,14 @@ return async function handler(req,res){
  const list=d===db?[]:events(db,d,p,s)
  queue(d,list)
  if(data.rider)data.rider={...data.rider,phone:profile(d,s)}
+ if(s.user==='admin')data.adminLogin=adminLogin
  Object.assign(data,inbox(d,s))
  if(d!==db){
   save(d);db=d;deliver(list)
+  if(s.user==='admin'&&p.action==='password'){
+   s.temporary=false
+   for(const [id,other] of sessions)if(other!==s&&other.user==='admin')sessions.delete(id)
+  }
   if(production&&s.user==='admin'&&p.action==='password')fs.rmSync(initialPasswordFile,{force:true})
   for(const client of clients)client.write("data: update\n\n")
  }
