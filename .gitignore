@@ -33,3 +33,13 @@ yarn-error.log*
 .agents/
 .impeccable/
 tsconfig.tsbuildinfo
+
+/.highspeed-data/
+/public/highspeed/vendor/
+/public/highspeed/gsap.js
+/public/highspeed/scroll.js
+/public/highspeed/icons.js
+/public/highspeed/leaflet.js
+/public/highspeed/leaflet.css
+/public/highspeed/three.core.js
+/public/highspeed/*.woff2
