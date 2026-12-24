@@ -207,7 +207,7 @@ return async function handler(req,res){
    return redirect('/highspeed/open?auth=ok')
   }catch{return redirect('/highspeed/open?auth=failed')}
  }
- if(p.action==='positions')return send(await positions(()=>db,s))
+ if(p.action==='positions')return send(await positions(()=>db,s,p.force===true))
  if(p.action==='privateRoad'){
   const request=db.requests.find(r=>r.id===p.order)
   check(request&&(s.user==='admin'||(s.rider?.id&&s.rider.id===request.owner)||(s.user&&s.user===request.car&&request.status==='مؤكد')))
